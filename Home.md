@@ -1,9 +1,8 @@
 # Pioneer 3-AT Development Documentation
 ## 1. Robot Information
-### Micro-Controller
+### Microcontroller
 - Type: Renesas SH2-based microcontroller
-- Firmware: Advanced Robotics Control and Operations (ARCOS), developed and supported by Mobile Robots
-- Function: run the basic controlling instructions to drive motors and sensors; communicate with onboard computer and receive instructions.
+- Firmware: Advanced Robotics Control and Operations (ARCOS)
 ### Onboard Computer
 - Type: Corvalent Q87 mini-ITX single board computer
 - Operating System: updated to Ubuntu 16.04 LTS
@@ -11,11 +10,12 @@
 - RAM: 2GB
 - Disk: 150GB
 - BIOS Supplier: Phoenix (press `DEL` key when booting)
-- Description: This is the part that we have to focus on. We write codes on this ubuntu computer to implement some algorithms. 
 ### Software Development Kit (SDK)	
 - SDK Name: MobileRobots' Advanced Robot Interface for Applications (ARIA)
 - Language: C++
-- Function: It includes basic instructions to control this robot. We don’t have to care too much on how to control the motor. Just program on the top level, that’s enough. 
+### Integrated development environment (IDE)
+- Name: RoboWare
+- Version: 1.1
 
 ### Reference Link
 1. Main Page: http://robots.mobilerobots.com/wiki/Main_Page
@@ -25,6 +25,7 @@
 5. ARIA: http://robots.mobilerobots.com/wiki/ARIA
 6. ROSARIA: http://wiki.ros.org/ROSARIA/Tutorials
 7. Beeps Info: http://robots.mobilerobots.com/wiki/Robot_Beeps
+8. RoboWare Official Website: http://www.roboware.me
 
 ## 2. Ubuntu Operating System 
 ### Installation
