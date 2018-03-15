@@ -1,4 +1,18 @@
 # Pioneer 3-AT Development Documentation
+## 0. Summary: Main Steps to Configure a New Pioneer Robot
+This is just a summary for all the steps to set up a new robot, details for each step are shown in the following chapters.
+1. Install Ubuntu (16.04 LTS) operating system for the onboard computer. 
+1. Login into the onboard computer, run `update-manager` to make system up-to-date.
+1. Run commands `sudo apt-get update` and `sudo apt-get upgrade` to make your software up-to-date.
+1. Follow [ROS installation instructions](http://wiki.ros.org/kinetic/Installation/Ubuntu) to install (desktop-full) ROS Kinetic.
+1. Follow [ROSARIA tutorial](http://wiki.ros.org/ROSARIA/Tutorials/How%20to%20use%20ROSARIA) to create a new workspace, install [ARIA library](http://robots.mobilerobots.com/wiki/Aria), git clone [rosaria package](https://github.com/amor-ros-pkg/rosaria) and catkin_make it. For further convenience, don't forget to add `source xxx` command to `.bashrc` file. 
+1. Add your Linux user to `dialout` group so that you could get access to serial port like `ttyS0`. This is an essential requirement for the communication with the microcontroller on pioneer robot.
+1. Configure the network such that robots could automatically connect to the network when powered on.
+1. Modify your hosts file to make further connections easier.
+1. Install SSH by `sudo apt-get install openssh-server` for further SSH connections from your laptop or other hosts.
+1. Make a SSH keygen on your laptop and copy it to this onboard computer by `ssh-copy-id username@hostname`.
+1. Git clone and `catkin_make` this repository on all the robots and your laptop. Enjoy working with your robots!
+
 ## 1. Robot Information
 ### Microcontroller
 - Type: Renesas SH2-based microcontroller
@@ -57,9 +71,10 @@
 1. Connect to an existing wifi network
 2. Edit ipv4 settings
 - Change method from `DHCP` to `Manual`
-- Add address, netmask and gateway (e.g. 192.168.1.xxx, 255.255.255.0, 192.168.1.1)
+- Add address, netmask and gateway (e.g. 192.168.1.xxx, 255.255.255.0 or 24, 192.168.1.1)
 - Add DNS server (you can find these info on your router) (e.g. a DNS server of WAN, or directly add the same address as gateway)
 3. Check `requiring IPv4 addressing ...`
+4. Switch to `General` tab and check `automatically connect to this network ...` and `all users may connect ...`
 
 Notice: if you are running a virtual machine, the network settings of this virtual machine must be set to `Bridge` mode instead of `NAT`.
 
@@ -110,6 +125,9 @@ Since Onboard computer use serial port `ttyS0` to connect with microcontroller, 
 ## 5. Robot Operating System
 ### Installation
 - Follow the instruction on ROS official website.
+
+### Configuration
+- add a newline `source ~/workspace/devel/setup.bash` to your `~/.bashrc` file.
 
 ### A demo usage
 1. Install rosaria_client package by the below reference link.
